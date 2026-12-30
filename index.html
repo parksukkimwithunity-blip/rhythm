@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>리듬 격투</title>
-<meta name="claude:search" content="음악에 맞춰 거대 보스와 1대1로 싸우는 리듬 격투 게임. 검객의 등 바로 뒤에서 낮게 올려다보는 3인칭 시점이고, 레인을 타고 내려오는 푸른 노트를 A와 D로 베고, 붉은 참격을 S로 튕겨내고, W로 필살기를 쓴다. 꾹 누르는 롱노트도 있다. 곡 두 개와 쉬움, 보통, 어려움 난이도를 고를 수 있고, 설정에서 화면 밝기, 이펙트, 효과음과 노래 볼륨을 바꾼다. 어두운 네온 사이버펑크 화면.">
+<meta name="claude:search" content="음악에 맞춰 거대 보스와 1대1로 싸우는 리듬 격투 게임. 검객의 등 바로 뒤에서 낮게 올려다보는 3인칭 시점이고, 레인을 타고 내려오는 푸른 노트를 A와 D로 베고, 붉은 참격을 S로 튕겨내고, W로 필살기를 쓴다. 꾹 누르는 롱노트도 있다. 곡 다섯 개와 쉬움, 보통, 어려움 난이도를 고를 수 있고, 설정에서 화면 밝기, 이펙트, 효과음과 노래 볼륨을 바꾼다. 어두운 네온 사이버펑크 화면.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box}html,body{height:100%}
@@ -38,11 +38,11 @@ button:hover{background:#fff}button:focus-visible{background:#fff;outline:0}butt
 #go span{display:block;clip-path:polygon(-10% -20%,110% -20%,110% 38%,-10% 62%);transform:translate(-.5cqw,-.2cqw);text-shadow:0 0 3cqw #29f0ff;transition:transform .12s}
 #go span+span{position:absolute;inset:0;clip-path:polygon(-10% 64%,110% 40%,110% 120%,-10% 120%);transform:translate(.6cqw,.3cqw);text-shadow:0 0 3cqw #ff2b4a}
 #go:hover span,#go:focus-visible span{transform:translate(-1.5cqw,-.5cqw)}#go:hover span+span,#go:focus-visible span+span{transform:translate(1.6cqw,.6cqw)}
-#go:disabled{opacity:.45}#sg{display:flex;gap:1.4cqw;margin:0 0 .4cqw}
-#sg button,#sg button:hover,#sg button:focus-visible{background:#0b1626d9;color:#9fb4c8;clip-path:none;text-align:left;padding:1.1cqw 2cqw;min-width:19cqw;border-left:.5cqw solid #28405c;transform:skewX(-10deg);font-size:max(15px,2.5cqw);line-height:1.2}
-#sg small{display:block;font-size:max(12px,1.45cqw);opacity:.85}
-#sg button:hover,#sg button:focus-visible{color:#fff;border-color:#7f9cc8}
-#sg button[aria-checked=true]{background:#29f0ff;color:#04131a;border-color:#fff}
+#go:disabled{opacity:.45}#sg{display:flex;align-items:stretch;gap:.8cqw;margin:0 0 .4cqw;transform:skewX(-10deg)}
+#sg button,#sg button:hover,#sg button:focus-visible{background:#0b1626d9;color:#29f0ff;clip-path:none;padding:0;width:max(44px,5cqw);font-size:max(16px,2.4cqw)}
+#sg button:hover,#sg button:focus-visible{background:#29f0ff;color:#04131a}
+#sn{width:32cqw;background:#29f0ff;color:#04131a;padding:1cqw 2cqw;border-left:.5cqw solid #fff;font-size:max(16px,2.9cqw);line-height:1.2;white-space:nowrap}
+#sn small{display:block;font-size:max(12px,1.45cqw);opacity:.85}
 #so{position:absolute;top:3cqw;right:3cqw}
 #st{background:#020308f0;z-index:3}#st h2{margin:0 0 2cqw;font-size:max(20px,4cqw);transform:skewX(-10deg)}
 #st label{display:grid;grid-template-columns:19cqw 34cqw 9cqw;gap:2cqw;align-items:center;font-size:max(13px,2cqw);min-height:max(34px,5.4cqw)}
@@ -53,7 +53,7 @@ button:hover{background:#fff}button:focus-visible{background:#fff;outline:0}butt
 </style></head><body>
 <div id="w"><canvas id="c" aria-label="리듬 격투 게임 화면. A와 D 베기, S 패링, W 필살기"></canvas>
 <div class="o" id="ti"><h1 id="logo"><span></span><span aria-hidden="true"></span></h1>
-<div id="sg" role="radiogroup" aria-label="곡 선택"></div>
+<div id="sg" role="group" aria-label="곡 선택"><button id="sp" aria-label="이전 곡">◀</button><div id="sn" aria-live="polite"><span></span><small></small></div><button id="sq" aria-label="다음 곡">▶</button></div>
 <div id="df" role="radiogroup" aria-label="난이도"></div><button id="go" disabled><span>LOADING</span><span aria-hidden="true">LOADING</span></button><div id="gk">SPACE를 눌러 시작 · ↑↓ 곡 · ←→ 난이도</div><button id="so" class="s mbt">설정 (O)</button></div>
 <div class="o" id="end" hidden role="status"><h2 id="eh"></h2><div id="er"></div><div id="es"></div><div class="mb"><button id="re">다시 하기 (R)</button><button id="hm" class="s">메인 화면 (ESC)</button></div></div>
 <div class="o" id="pa" hidden><span>일시정지</span><div class="mb"><button id="pc">계속하기 (SPACE)</button><button id="ps" class="s">설정 (O)</button><button id="ph" class="s">메인 화면 (ESC)</button></div></div>
@@ -77,7 +77,7 @@ const DMG={A:4,D:4,S:10,W:100,fin:160,HT:3,HF:12}; // HT=롱노트 누르는 동
 /* ================= 노래와 채보 ================= */
 /* 노래를 추가하려면 이 목록에 한 덩어리를 더 넣으면 됨.
    name=화면에 나오는 제목, bpm=빠르기, off=첫 마디가 시작하는 시각(초), len=한 판 길이(초), fin=마지막 일격 시각(초)
-   ref=파일에서 소리가 처음 커지는 시각(싱크 맞춤용), key=타격음 높이(반음), pre=미리듣기 시작(초), arp=치면 멜로디가 울리기 시작하는 마디
+   ref=파일에서 소리가 처음 커지는 시각(싱크 맞춤용), key=타격음 높이(반음), pre=미리듣기 시작(초), vol=노래 크기 보정(1=그대로), arp=치면 멜로디가 울리기 시작하는 마디
    hold=롱노트 [마디, 시작 칸, 길이(칸), 레인], 마디는 0부터, 16칸=1마디
    charts=[쉬움, 보통, 어려움], 한 칸 문자열 = 1마디. A·D=베기 S=패링 B=A와 D 같이 */
 const SONGS=[
@@ -134,7 +134,91 @@ charts:[
 'A...D...S...A.D.','D...A...S...D...','D.A.D.A.S...D.A.','D...A...S.D.A.D.','A...D.A.S.D.A.D.','D.D.A.D.S...D...',
 'B...A.D.S...A.D.','..A.D...S.....A.','B.D.A.D.S.D.A.D.','A.D.S.A.S.D.A.D.','B.A.D.A.S.A.D.A.','D.A.B.D.S.A.D.A.',
 'B.D.A.D.S.D.A.D.','A.D.S.A.S.D.A.D.','B...............','................','B.D.A.D.S.A.D.A.','D.A.S.D.S.A.D.A.',
-'B.A.D.A.S.D.A.D.','A.D.B.A.S.D.A.D.','B.D.A.D.S.A.D.A.','D.A.S.D.S.A.S.A.','B.A.D.A.S.D.B.B.','A.D.B...........']]}];
+'B.A.D.A.S.D.A.D.','A.D.B.A.S.D.A.D.','B.D.A.D.S.A.D.A.','D.A.S.D.S.A.S.A.','B.A.D.A.S.D.B.B.','A.D.B...........']]},
+{name:'마법소녀 레오네',file:'song3.mp3',bpm:130,off:0.022,len:74.61,fin:73.407,ref:2.3348,key:1,pre:29.6,vol:1.0,
+hold:[[2,14,14,'D'],[5,14,14,'A'],[22,0,14,'A'],[23,0,14,'D']],
+charts:[
+/* 쉬움 */ [
+'................','....A...D.....S.','....A...D.....D.','................','....D...D.....S.','....D...D.....A.',
+'................','....A...A.....S.','A...A...A.....S.','A...D...A...D...','D...A...D...A...','A...D...A.....S.',
+'A...D...A...S...','D...A...D...S...','A...S...D...S...','D...S...A...S...','A...S...D...S...','D...S...A...S...',
+'A...S...A...S...','D...S...D...S...','A...S...A...S...','D...S...D...S...','A...............','D...............',
+'A...D.....S...S.','..S...S.....S...','A...D.....S...S.','..S...S.....A...','A...D.....S...S.','..S...S.....S...',
+'A...D.....S...S.','..S...S.....A...','A...D.....S...S.','..S...S.....S...','A...D.....S...S.','..S...S.....A...',
+'A.......A...S...','D.......A.....A.','A.......A...S...','D.......D.......'],
+/* 보통 */ [
+'................','....A...D.....S.','....A...D.....D.','................','....D.A.D.....S.','....D.A.D.....A.',
+'................','....A.D.A.....S.','B...A.D.A...D.S.','A...D...A...D...','D...A...D...A...','A...D...A...D.S.',
+'A...D...A...S...','D...A...D...S...','A...S...D...S.A.','D...S...A...S.D.','A...S...D...S.A.','D...S...A...S.D.',
+'A...S.D.A...S.D.','D...S.A.D...S.A.','A...S.D.A...S.D.','D...S.A.D...S.A.','A...............','D...............',
+'B...D.A.D.S...S.','D.S...S.A...S...','B...D.A.D.S.A.S.','A.S...S.D...A...','B...D.A.D.S...S.','D.S...S.A...S...',
+'B...D.A.D.S.A.S.','A.S...S.D...A.D.','B...D.A...S...S.','D.S...S.A...S...','B...D.A...S.A.S.','A.S...S.D...A...',
+'A.....D.A...S.D.','D.......A.D...A.','A.....D.A...S.D.','D.....A.D.A.....'],
+/* 어려움 */ [
+'................','....A...D.....S.','....A...D.....D.','................','....D.A.D.....S.','....D.A.D.....A.',
+'................','....A.D.A.....S.','B.A.A.D.A.D.D.S.','A...D.A.A.D.D.A.','D.A.A...D...A.D.','A.DAD.A.A.D.D.S.',
+'A...D...A...S...','D...A...D...S...','A...S...D...S.A.','D...S...A...S.D.','A...S.D.D.A.S.A.','D...S...A...S.D.',
+'A.D.S.D.A.D.S.D.','D...S.A.D...S.A.','A...S.D.A.D.S.D.','D...S.A.D...S.A.','A...............','D...............',
+'B.A.D.A.D.S.A.S.','D.S.A.S.A.D.S.AD','B...D.A.D.S.A.S.','A.S...S.D.A.A.D.','B.A.D.A.D.S.A.S.','D.S.A.S.A.D.S.AD',
+'B.A.D.A.D.S.A.S.','A.S.D.S.D.A.A.D.','B.A.D.A.D.S.A.S.','D.S...S.A.D.S.A.','B...D.A.D.S.A.S.','A.S...S.D.A.A.D.',
+'A.....D.A...S.D.','D.......A.D..DA.','A.....D.A...S.D.','DA....A.D.A.....']]},
+{name:'보석박쥐 밀레드',file:'song4.mp3',bpm:140,off:0.022,len:79.65,fin:78.451,ref:0.0333,key:0,pre:44.6,vol:1.2,
+hold:[[0,0,12,'A'],[1,2,12,'D'],[2,0,6,'A'],[6,0,6,'A'],[8,0,14,'AD'],[12,0,5,'A'],[16,0,5,'D'],[21,0,14,'AD']],
+charts:[
+/* 쉬움 */ [
+'A...............','..D.............','A.......S.......','....D.......D...','S...A...D.....A.','..A...D.....A...',
+'A.......S.......','....S.......D...','B...............','S.....A...D...A.','A.....S...A...S.','S...A.....S...A.',
+'A.....S.......S.','A.....S.....S...','S.....S...A...D.','A...D.....S.....','D.....S.......A.','S.....S.....S...',
+'..A...D.....D...','A...A...D.....S.','A.....S...D.....','B...............','A.....S.....S...','D.....S.....S...',
+'A.....S.....S...','D.....S.....S...','A.....S.....S...','A.....S.....S...','A.....S.....S...','D.....S.....S...',
+'A.....S.....S...','A.....S.....S...','A.....S.....S...','D.....S.....S...','A.....A.....S...','D.....D.....S...',
+'A.....A.....S...','D.....D.....S...','A.....S.....S...','A.....S.....S...','A.....S.....S...','A.....S.....S...',
+'A.....S.....S...','A.....S.....S...','A.....S.....S...','A.....S...A.....'],
+/* 보통 */ [
+'A...............','..D.............','A.......S.......','..A.D.....A.D...','S...A...D.....A.','..A...D.....A...',
+'A.......S.......','..A.S.......D.A.','B...............','S.....A...D...A.','A...D.S...A...S.','S...A.D...S...A.',
+'A.....S.....D.S.','A...D.S...A.S...','S.....S...A...D.','A...D.....S.A...','D.....S.......A.','S...A.S...D.S...',
+'..A...D...A.D...','A.D.A...D.A.D.S.','A.D.A.S...D.....','B...............','A..D..S..A..S...','D..A..S..D..S...',
+'A..D..S..A..S...','D..A..S..D..S.A.','B...A.S...D.S.A.','A...D.S...A.S.D.','B.....S...D.S.A.','D...A.S...D.S.A.',
+'B...A.S...D.S.A.','A...D.S...A.S.D.','B.....S...D.S.A.','D...A.S...D.S.A.','A..D..A..D..S...','D..A..D..A..S...',
+'A..D..A..D..S...','D..A..D..A..S.D.','B..A..S...D.S.A.','A..D..S...A.S.D.','B..A..S...D.S.A.','A..D..S...A.S.D.',
+'B..A..S...D.S.A.','A..D..S...A.S.D.','B..A..S...D.S.A.','A..D..S...A.....'],
+/* 어려움 */ [
+'A...............','..D.............','A.......S.......','..A.D.....A.D...','S...A.D.D.....A.','..A...D.....A...',
+'A.D.A.D.S.......','..A.S.......D.A.','B...............','S.....A...D...A.','A.D.D.S.A.A...S.','S...A.D.A.S.D.A.',
+'A.D...S.A...D.S.','A...D.S...A.S...','S.....S...A...D.','A...D...A.S.A...','D.....S.....A.A.','S.ADA.S.DAD.S.A.',
+'..A...D...A.D...','A.D.A...D.A.D.S.','A.D.A.S...D.A.D.','B...............','A..D..S.DAD.S.A.','D..AD.S..D..S...',
+'A..DA.S..AD.S...','D..AD.S..D..S.A.','B.A.A.S.DAD.S.A.','A.DAD.S.A.A.S.D.','B..DA.S...D.S.A.','D.ADA.S.D.D.S.A.',
+'B.A.A.S.DAD.S.A.','A..AD.S.A.A.S.D.','B..DA.S...D.S.A.','D.ADA.S.D.D.S.A.','A..D..A.ADA.S...','D..A..D..A..S...',
+'A..DA.A..DA.S.D.','D..AD.D..A..S.D.','B.DAD.S.A.D.S.AD','A..DA.S.D.A.S.D.','B.DAD.S...D.S.AD','A.ADA.S..DA.S.D.',
+'B.DAD.S.A.D.S.AD','A..DA.S.D.A.S.D.','B.DAD.S...D.S.AD','A.ADA.S..DA.....']]},
+{name:'곡 5',file:'song5.mp3',bpm:110,off:0.022,len:87.95,fin:86.749,ref:0.0360,key:0,pre:52.4,vol:1.45,
+hold:[[0,6,5,'D'],[2,6,5,'A'],[20,6,5,'A'],[22,6,5,'D'],[27,10,6,'A'],[31,10,6,'A'],[37,10,6,'A']],
+charts:[
+/* 쉬움 */ [
+'A.....D.....S...','........D...S...','D.....A.....S...','........A...S...','A....A...D....S.','D....D...A....S.',
+'A....A...D....S.','D....D...A....S.','A....S...A....S.','D....S...D....S.','A....S...A....S.','D....S...D....S.',
+'A.....S.....D...','D.....S.....A...','A.....S.....D...','D.....S.....A...','A....S......S...','D....S...D....S.',
+'A....S......S...','D....S...D....S.','A....S......A...','.A...S....A.....','A....S......A...','.A...A...S......',
+'A.....S...S.....','D.....S...S.....','A.....S...S.....','D.....S...A.....','A.....S...S.....','D.....S...S.....',
+'A.....S...S.....','D.....S.....D...','A.....S...S...A.','D.....S...S...D.','A.....S...S...A.','D.....S.....D...',
+'A....S......S...','A....S....A.....','A.....S...S.....','A.....S...A.....'],
+/* 보통 */ [
+'A.....D.....S...','......A.D...S...','D.....A.....S...','......D.A...S...','A.D..A...D....S.','D.A..D...A....S.',
+'A.D..A...D....S.','D.A..D...A....S.','A.D..S...A..D.S.','D.A..S...D..A.S.','A.D..S...A..D.S.','D.A..S...D..A.S.',
+'A..D..S...A.D...','D..A..S...D.A...','A..D..S...A.D...','D..A..S...D.A...','A.D..S...A..S.D.','D.A..S...D..A.S.',
+'A.D..S...A..S.D.','D.A..S...D..A.S.','A.D..S......A.D.','.A.D.S....A.....','A.D..S......A.D.','.A.D.A.D.S......',
+'B..D..S.A.S.D...','D..A..S.D.S.A...','A..D..S.A.S.D...','D..A..S...A.....','B..D..S.A.S.D...','D..A..S.D.S.A...',
+'A..D..S.A.S.D...','D..A..S...A.D...','B..D..S.A.S.D.A.','D..A..S.D.S.A.D.','B..D..S.A.S.D.A.','D..A..S...A.D...',
+'B.D..S....A.S.D.','A..D.S....A.....','B.D...S...S.A...','A..D..S...A.....'],
+/* 어려움 */ [
+'A.....D.....S...','......A.D...S...','D.....A.....S...','......D.A...S...','A.D.DAD.ADA.D.S.','D.A..DA.DAD.A.S.',
+'A.D.DAD.ADA.D.S.','D.A..DA..AD...S.','A.D.ASD.DAD.D.S.','D.A.DSA.ADA.A.S.','A.D.ASD.DAD.D.S.','D.A.DSA..DA.A.S.',
+'A.ADA.S.D.A.D...','D.DAD.S.A.D.A...','A.ADA.S.D.A.D...','D.DAD.S...D.A.D.','A.D.ASD.DAD.S.D.','D.A.DSA.ADA.A.SD',
+'A.D.ASD.DAD.S.D.','D.A.DSADADA.A.S.','A.D..S......A.D.','.A.D.S....A.D...','A.D..S......A.D.','DA.D.A.D.SA.D.A.',
+'B.ADA.S.A.S.D.A.','D.DAD.S.D.S.A.D.','A.ADA.S.A.S.D.A.','D.DAD.S.A.A.D.A.','B.ADA.S.A.S.D.A.','D.DAD.S.D.S.A.D.',
+'A.ADA.S.A.S.D.A.','D.DAD.S.A.A.D.A.','B.ADADS.A.S.D.AD','DADADAS.D.S.A.D.','B.ADADS.A.SAD.A.','D.DAD.SDADA.D.A.',
+'B.D.ASD.A.A.S.DA','ADADASD.A.A.D.A.','B.DA.DS.A.S.A.D.','ADAD..SDA.A.....']]}];
 let B=60/128,BAR=B*4,LEN=60,OFF=0,FIN=0,dif=1,CFG=DIFF[1];
 const $=i=>document.getElementById(i),cv=$('c'),c=cv.getContext('2d'),W=1280,H=720,TAU=Math.PI*2;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -183,7 +267,7 @@ function initAudio(){if(!ac){ac=new(window.AudioContext||webkitAudioContext)({la
 /* 타격음 크기: 전체는 HITVOL로 조절. 노래가 작아지는 구간에선 타격음도 같이 작아짐 */
 const HITVOL=.42,HITS={A:1,D:1,slash:1,parry:1,pluck:1,hurt:1.3};let env=[];
 const makeEnv=b=>{const L=b.getChannelData(0),n=b.sampleRate/4|0,e=[];for(let i=0;i<L.length;i+=n){let q=0,k=0;for(let j=i;j<i+n&&j<L.length;j+=4){q+=L[j]*L[j];k++}e.push(q/k)}
- env=e.map((_,i)=>{const w=e.slice(Math.max(0,i-4),i+5);return clamp((Math.sqrt(w.reduce((a,x)=>a+x,0)/w.length)/.18)**.75,.3,1)})};
+ env=e.map((_,i)=>{const w=e.slice(Math.max(0,i-4),i+5);return clamp((Math.sqrt(w.reduce((a,x)=>a+x,0)/w.length)*(song.vol??1)/.18)**.75,.3,1)})};
 const fol=()=>G&&mode!=='title'?env[clamp(Math.floor(rawT()*4),0,env.length-1)]??1:1;
 const snd=(n,v=1,r=1,at=0)=>{if(HITS[n])v*=HITVOL*HITS[n]*fol();const s=ac.createBufferSource(),g=ac.createGain();s.buffer=SFX[n];s.playbackRate.value=r;g.gain.value=v;s.connect(g).connect(sfxG);s.start(at)};
 
@@ -196,7 +280,7 @@ function newGame(lead,count){hush();
  initAudio();if(src)try{src.stop()}catch{}
  CFG=DIFF[dif];const ns=song.ch[dif].map(n=>({...n})),sum=ns.reduce((s,n)=>s+(n.fin?DMG.fin:DMG[n.k])+(n.d?tk(n)*DMG.HT+DMG.HF:0),0),bh=Math.round((sum+DMG.W*4)*CFG.bossHp);FIN=ns.at(-1).t;
  G={ns,holds:[],tot:ns.length+ns.filter(n=>n.d).length,gn:460/ns.length,t0:ac.currentTime+lead,hp:100,hpL:100,bh,bm:bh,bl:bh,combo:0,max:0,par:0,p:0,g:0,m:0,ga:0,od:-9,odn:0,count,over:0,last:-1};
- bgmG.gain.cancelScheduledValues(0);bgmG.gain.setValueAtTime(.95,ac.currentTime);src=ac.createBufferSource();src.buffer=bgm;src.connect(bgmG);src.start(G.t0+Math.max(0,-LEAD),Math.max(0,LEAD));
+ bgmG.gain.cancelScheduledValues(0);bgmG.gain.setValueAtTime(.95*(song.vol??1),ac.currentTime);src=ac.createBufferSource();src.buffer=bgm;src.connect(bgmG);src.start(G.t0+Math.max(0,-LEAD),Math.max(0,LEAD));
  if(count)for(let i=0;i<4;i++)snd(i<3?'count':'goo',.8,1,G.t0-(4-i)*B);
  refl=[];beams=[];kx=zk=bkx=0;duck.gain.cancelScheduledValues(0);duck.gain.value=1;parts=[];waves=[];pops=[];ghosts=[];shake=lag=frz=flashR=flashW=bossHit=bossOff=slow=0;act('idle',1);mode='play';paused=false;$('ti').hidden=$('end').hidden=$('pa').hidden=true;document.activeElement?.blur()}
 /* 멜로디만 남는 구간(28마디~)은 칠 때마다 노래의 멜로디 음이 같이 울림 */
@@ -423,7 +507,7 @@ function frame(){requestAnimationFrame(frame);const pn=performance.now();let dt=
 const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),s=Math.max(.5,Math.min(1.5,r.width*(devicePixelRatio||1)/W));cv.width=W*s;cv.height=H*s;c.setTransform(s,0,0,s,0,0)});ro.observe(cv);
 
 /* ================= 입력 ================= */
-const start=()=>{if(!ready)return;stopPre();newGame(B*4+.08,true)},again=()=>newGame(.2,false),home=()=>{document.activeElement?.blur();if(src)try{src.stop()}catch{}hush();G=null;mode='title';paused=false;ac?.resume();$('ti').hidden=false;$('end').hidden=$('pa').hidden=true;parts=[];waves=[];pops=[]};
+const start=()=>{if(!ready)return;stopPre();newGame(B*4+.08,true)},again=()=>newGame(B*4+.08,true),home=()=>{document.activeElement?.blur();if(src)try{src.stop()}catch{}hush();G=null;mode='title';paused=false;ac?.resume();$('ti').hidden=false;$('end').hidden=$('pa').hidden=true;parts=[];waves=[];pops=[]};
 const pause=()=>{if(mode==='play'&&!G.over&&!paused){paused=true;for(const n of G.holds)n.au=true;ac.suspend();$('pa').hidden=false}},unpause=()=>{paused=false;last=performance.now();ac.resume();$('pa').hidden=true};
 addEventListener('keydown',e=>{const k=e.code;if(e.metaKey||e.ctrlKey)return;
  if(!$('st').hidden){if((k==='Escape'||k==='KeyO')&&!e.repeat){e.preventDefault();closeSet()}return}
@@ -432,7 +516,7 @@ addEventListener('keydown',e=>{const k=e.code;if(e.metaKey||e.ctrlKey)return;
  if(k==='Space')e.preventDefault();if(e.repeat)return;
  if(paused&&k==='Space')return unpause();if(k==='Escape')return paused||mode==='end'?home():pause();
  if(mode==='title'){if(k==='Space')start();if(k==='ArrowLeft'||k==='ArrowRight')setD(clamp(dif+(k==='ArrowRight'?1:-1),0,2));
-  if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();pick((cur+(k==='ArrowDown'?1:SONGS.length-1))%SONGS.length,true)}return}
+  if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();step(k==='ArrowDown'?1:-1)}return}
  if(k==='KeyR'&&(mode==='end'||G.over||paused))return again();
  const m=KM[k];if(m){e.preventDefault();down.set(k,m);key(m)}});
 const up=id=>{const k=down.get(id);if(k){down.delete(id);release(k)}};
@@ -453,13 +537,13 @@ let sd=1;try{sd=+(localStorage.getItem('rduel.d')??1)}catch{}setD(sd);
 /* ----- 곡 선택 ----- */
 let cur=0,pre=null;try{cur=clamp(+(localStorage.getItem('rduel.song')??0)|0,0,SONGS.length-1)}catch{}
 const loaded=[],mmss=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
-$('sg').innerHTML=SONGS.map(()=>'<button role="radio"><span></span><small></small></button>').join('');
-[...$('sg').children].forEach((b,i)=>{b.children[0].textContent=SONGS[i].name;b.children[1].textContent=`${SONGS[i].bpm} BPM · ${mmss(SONGS[i].len)}`;b.onclick=()=>{pick(i,true);b.blur()}});
+const step=d=>pick((cur+d+SONGS.length)%SONGS.length,true);
+for(const[id,d]of[['sp',-1],['sq',1]])$(id).onclick=()=>{step(d);$(id).blur()};
 const say=t=>{for(const e of $('go').children)e.textContent=t},GK=$('gk').textContent;
 function stopPre(){if(pre){const{s,g}=pre;pre=null;const t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.15);s.stop(t+.2)}}
 /* 고르면 12초 미리듣기 */
-function preview(){stopPre();initAudio();const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=bgm;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7,t+.3);g.gain.setValueAtTime(.7,t+10.5);g.gain.linearRampToValueAtTime(0,t+12);s.connect(g).connect(songG);s.start(t,SONGS[cur].pre,12.1);const p=pre={s,g};s.onended=()=>{if(pre===p)pre=null}}
-async function pick(i,hear){cur=i;try{localStorage.setItem('rduel.song',i)}catch{}[...$('sg').children].forEach((b,j)=>b.setAttribute('aria-checked',j===i));
+function preview(){stopPre();initAudio();const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=bgm;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7*(song.vol??1),t+.3);g.gain.setValueAtTime(.7*(song.vol??1),t+10.5);g.gain.linearRampToValueAtTime(0,t+12);s.connect(g).connect(songG);s.start(t,SONGS[cur].pre,12.1);const p=pre={s,g};s.onended=()=>{if(pre===p)pre=null}}
+async function pick(i,hear){cur=i;try{localStorage.setItem('rduel.song',i)}catch{}{const S=SONGS[i],[a,b]=$('sn').children;a.textContent=S.name;b.textContent=`${S.bpm} BPM · ${mmss(S.len)} · ${i+1}/${SONGS.length}`}
  ready=false;stopPre();$('gk').textContent=GK;$('go').disabled=true;say('LOADING');const S=SONGS[i];
  try{if(!SFX.od)makeSfx();const q=await(loaded[i]??=loadSong(S));if(cur!==i||mode!=='title')return;useSong({...S,...q,ch:[0,1,2].map(d=>built(d,S))});ready=true;say('START');if(hear)preview()}
  catch{loaded[i]=undefined;if(cur!==i)return;say('다시 불러오기');$('gk').textContent='노래를 불러오지 못했어요. 버튼을 눌러주세요'}$('go').disabled=false}
@@ -473,7 +557,7 @@ for(const k of['br','fx','sfx','mus','sync']){$('s-'+k).oninput=e=>{const v=+e.t
 /* 효과음은 손을 떼면 한 번 들려줌 */
 $('s-sfx').onchange=()=>{if(!paused&&SFX.A){initAudio();snd('A',1);snd('parry',1,1,ac.currentTime+.25)}};
 $('sr').onclick=()=>{Object.assign(SET,SDEF);sync=0;saveSet()};$('sx').onclick=closeSet;$('so').onclick=$('ps').onclick=openSet;applySet();
-setTimeout(async()=>{await pick(cur);SONGS.forEach((S,i)=>{if(!loaded[i])(loaded[i]=loadSong(S)).catch(()=>loaded[i]=undefined)})},60);frame();
+setTimeout(async()=>{await pick(cur);for(let i=0;i<SONGS.length;i++)if(!loaded[i])try{await(loaded[i]=loadSong(SONGS[i]))}catch{loaded[i]=undefined}},60);frame();
 /*DBG*/
 }
 </script></body></html>
